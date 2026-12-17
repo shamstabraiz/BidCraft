@@ -1,45 +1,50 @@
-/* Taste Skill 2.5.1 — Dealt system: palette forest-pale-lime, type onest, radius sharp */
+/* Taste Skill 2.5.1 — Crisp Light palette (white + cool slate + ink-black / cobalt blue), type onest, radius sharp */
 :root {
-  /* Palette (dealt by start.mjs for developer tool) */
-  --p-bg: #0f1f10;
-  --p-surface: #162a17;
-  --p-surface-elevated: #1c341d;
-  --p-well: #0a150b;
-  --p-ink: #ffffff;
-  --p-ink-secondary: #d4ddd4;
-  --p-muted: #9aa39a;
+  /* Palette — 95% neutral cool slate + white, cobalt blue signal, sharp ink-black primary */
+  --p-bg: #f7f8fa;
+  --p-surface: #ffffff;
+  --p-surface-elevated: #ffffff;
+  --p-well: #f2f4f7;
+  --p-ink: #111318;
+  --p-ink-secondary: #343b46;
+  --p-muted: #5a6372;
 
-  --p-accent: #c6f19d;
-  --p-accent-hover: #d5f6b5;
-  --p-accent-ink: #0f1f10;
-  --p-accent-soft: rgba(198, 241, 157, 0.11);
-  --p-accent-border: rgba(198, 241, 157, 0.34);
+  --p-accent: #2563eb;
+  --p-accent-hover: #1d4ed8;
+  --p-accent-ink: #ffffff;
+  --p-accent-soft: #eff4ff;
+  --p-accent-border: #bfdbfe;
 
-  --p-action: #c6f19d;
-  --p-action-ink: #0f1f10;
+  --p-action: #111318;
+  --p-action-hover: #262b36;
+  --p-action-ink: #ffffff;
 
-  /* Hairlines (12%–22% of ink) */
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --line-hover: rgba(255, 255, 255, 0.36);
+  /* Hairlines (10%–20% of ink) */
+  --line: #e4e7ec;
+  --line-strong: #cfd5df;
+  --line-hover: #98a2b3;
 
-  /* Semantic states (tuned for dark forest ground) */
-  --warn-ink: #f6c96e;
-  --warn-soft: rgba(246, 201, 110, 0.1);
-  --warn-border: rgba(246, 201, 110, 0.32);
+  /* Semantic states (tuned for crisp light ground) */
+  --good-ink: #067647;
+  --good-soft: #ecfdf3;
+  --good-border: #abefc6;
 
-  --danger-ink: #ff8e86;
-  --danger-soft: rgba(255, 142, 134, 0.1);
-  --danger-border: rgba(255, 142, 134, 0.34);
+  --warn-ink: #b54708;
+  --warn-soft: #fffaeb;
+  --warn-border: #fedf89;
+
+  --danger-ink: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-border: #fecdca;
 
   /* Typography (dealt pairing: Onest + JetBrains Mono) */
   --font-display: 'Onest', system-ui, -apple-system, sans-serif;
   --font-text: 'Onest', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.035em;
 
   --t-label: 0.8125rem; /* 13px */
   --t-small: 0.875rem;  /* 14px */
@@ -64,7 +69,7 @@
   --r-btn: 4px;
 
   /* Rhythm */
-  --nav-h: 68px;
+  --nav-h: 64px;
   --wrap-max: 1360px;
 
   /* Motion (Taste Skill motion.md) */
@@ -91,7 +96,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 button,
@@ -103,13 +108,13 @@ select {
   color: inherit;
 }
 
-/* Instant 2px focus ring in action colour, no transition (Taste Skill motion.md) */
+/* Instant 2px focus ring in cobalt accent, no transition (Taste Skill motion.md) */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--p-action);
+  outline: 2px solid var(--p-accent);
   outline-offset: 2px;
   transition: none;
 }

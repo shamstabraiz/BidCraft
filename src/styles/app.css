@@ -34,7 +34,7 @@
   right: 0;
   height: var(--nav-h);
   z-index: 30;
-  background: var(--p-bg);
+  background: var(--p-surface);
   border-bottom: 1px solid var(--line);
 }
 
@@ -61,8 +61,8 @@
   width: 28px;
   height: 28px;
   border-radius: var(--r-sm);
-  background: var(--p-accent);
-  color: var(--p-accent-ink);
+  background: var(--p-action);
+  color: var(--p-action-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -303,7 +303,7 @@
 .textarea,
 .select {
   width: 100%;
-  background: var(--p-well);
+  background: var(--p-surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
   padding: 10px 12px;
@@ -327,7 +327,7 @@
 .input:focus,
 .textarea:focus,
 .select:focus {
-  border-color: var(--p-action);
+  border-color: var(--p-accent);
   box-shadow: 0 0 0 3px var(--p-accent-soft);
   outline: none;
 }
@@ -376,7 +376,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--p-well);
     border-color: var(--line-hover);
     transform: translateY(-1px);
   }
@@ -396,13 +396,13 @@
   background: var(--p-action);
   border-color: var(--p-action);
   color: var(--p-action-ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover:not(:disabled) {
-    background: var(--p-accent-hover);
-    border-color: var(--p-accent-hover);
+    background: var(--p-action-hover);
+    border-color: var(--p-action-hover);
     transform: translateY(-1px);
   }
 }
@@ -428,7 +428,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .btn-ghost:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--p-well);
     border-color: transparent;
     color: var(--p-ink);
   }
@@ -474,7 +474,7 @@
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-md);
   border: 1px solid var(--line);
-  background: var(--p-well);
+  background: var(--p-surface);
   cursor: pointer;
   transition: border-color 180ms var(--ease), background 180ms var(--ease),
     transform 180ms var(--ease);
@@ -483,14 +483,14 @@
 @media (hover: hover) and (pointer: fine) {
   .match-item:hover {
     border-color: var(--line-strong);
-    background: var(--p-surface-elevated);
+    background: var(--p-well);
     transform: translateY(-2px);
   }
 }
 
 .match-item.selected {
   border-color: var(--p-accent-border);
-  background: rgba(198, 241, 157, 0.06);
+  background: var(--p-accent-soft);
 }
 
 .match-item input[type='checkbox'] {
@@ -577,9 +577,9 @@
 }
 
 .output-tab.active {
-  background: var(--p-accent);
-  color: var(--p-accent-ink);
-  font-weight: 600;
+  background: var(--p-action);
+  color: var(--p-action-ink);
+  font-weight: 500;
 }
 
 .metrics-bar {
@@ -600,11 +600,11 @@
 .prompt-pre {
   margin: 0;
   padding: var(--s-5);
-  background: var(--p-well);
+  background: #fafbfc;
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.65;
-  color: var(--p-ink-secondary);
+  color: var(--p-ink);
   white-space: pre-wrap;
   word-break: break-word;
   max-height: 64vh;
@@ -649,9 +649,9 @@
 }
 
 .slop-box.good {
-  background: var(--p-accent-soft);
-  border-color: var(--p-accent-border);
-  color: var(--p-accent);
+  background: var(--good-soft);
+  border-color: var(--good-border);
+  color: var(--good-ink);
 }
 
 .slop-box.warn {
@@ -682,12 +682,12 @@
   font-size: var(--t-body);
   line-height: 1.65;
   color: var(--p-ink);
-  background: var(--p-well);
+  background: var(--p-surface);
   resize: vertical;
 }
 
 .bid-textarea:focus {
-  border-color: var(--p-action);
+  border-color: var(--p-accent);
   box-shadow: 0 0 0 3px var(--p-accent-soft);
   outline: none;
 }
@@ -808,12 +808,12 @@
   bottom: 24px;
   right: 24px;
   z-index: 50;
-  background: var(--p-accent);
-  color: var(--p-accent-ink);
+  background: var(--p-action);
+  color: var(--p-action-ink);
   padding: 10px 16px;
   border-radius: var(--r-btn);
   font-size: var(--t-small);
-  font-weight: 600;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 8px;
