@@ -1,62 +1,78 @@
+/* Taste Skill 2.5.1 — Dealt system: palette forest-pale-lime, type onest, radius sharp */
 :root {
-  /* Palette — quiet editorial developer workbench */
-  --bg: #f6f7f5;
-  --surface: #ffffff;
-  --surface-subtle: #eef0ec;
-  --surface-hover: #f2f4f0;
-  --border: #dcdfd9;
-  --border-strong: #c2c8be;
+  /* Palette (dealt by start.mjs for developer tool) */
+  --p-bg: #0f1f10;
+  --p-surface: #162a17;
+  --p-surface-elevated: #1c341d;
+  --p-well: #0a150b;
+  --p-ink: #ffffff;
+  --p-ink-secondary: #d4ddd4;
+  --p-muted: #9aa39a;
 
-  --text: #141816;
-  --text-secondary: #3b443e;
-  --text-muted: #5b655f;
+  --p-accent: #c6f19d;
+  --p-accent-hover: #d5f6b5;
+  --p-accent-ink: #0f1f10;
+  --p-accent-soft: rgba(198, 241, 157, 0.11);
+  --p-accent-border: rgba(198, 241, 157, 0.34);
 
-  --accent: #14532d;
-  --accent-hover: #0f4223;
-  --accent-soft: #e7f1ea;
-  --accent-border: #b7d3c0;
+  --p-action: #c6f19d;
+  --p-action-ink: #0f1f10;
 
-  --warning: #8a5300;
-  --warning-soft: #fef5e7;
-  --warning-border: #f0d29c;
+  /* Hairlines (12%–22% of ink) */
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --line-hover: rgba(255, 255, 255, 0.36);
 
-  --danger: #b42318;
-  --danger-soft: #fef3f2;
-  --danger-border: #f3c6c2;
+  /* Semantic states (tuned for dark forest ground) */
+  --warn-ink: #f6c96e;
+  --warn-soft: rgba(246, 201, 110, 0.1);
+  --warn-border: rgba(246, 201, 110, 0.32);
 
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --danger-ink: #ff8e86;
+  --danger-soft: rgba(255, 142, 134, 0.1);
+  --danger-border: rgba(255, 142, 134, 0.34);
 
-  --text-xs: 0.75rem;    /* 12px */
-  --text-sm: 0.8125rem;  /* 13px */
-  --text-base: 0.9375rem;/* 15px */
-  --text-md: 1.0625rem;  /* 17px */
-  --text-lg: 1.25rem;    /* 20px */
-  --text-xl: 1.5rem;     /* 24px */
+  /* Typography (dealt pairing: Onest + JetBrains Mono) */
+  --font-display: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-text: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Spacing (4px base) */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 20px;
-  --sp-6: 24px;
-  --sp-8: 32px;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
 
-  /* Radii by role */
-  --radius-sm: 6px;   /* buttons, inputs, tags */
-  --radius-md: 10px;  /* panels, cards */
-  --radius-lg: 14px;  /* modals, large wells */
+  --t-label: 0.8125rem; /* 13px */
+  --t-small: 0.875rem;  /* 14px */
+  --t-body: 0.9375rem;  /* 15px */
+  --t-card: 1.0625rem;  /* 17px */
+  --t-h2: 1.25rem;      /* 20px */
+  --t-h1: clamp(1.625rem, 1.4vw + 1.25rem, 2.25rem);
 
-  /* Shadows — subtle, layered */
-  --shadow-sm: 0 1px 2px rgba(20, 24, 22, 0.04);
-  --shadow-md: 0 4px 12px rgba(20, 24, 22, 0.06), 0 1px 2px rgba(20, 24, 22, 0.04);
+  /* Spacing scale (4, 8, 12, 16, 24, 32, 48, 64) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 140ms;
-  --dur-med: 220ms;
+  /* Radius: sharp (4 / 6 / 8) */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-btn: 4px;
+
+  /* Rhythm */
+  --nav-h: 68px;
+  --wrap-max: 1360px;
+
+  /* Motion (Taste Skill motion.md) */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
 }
 
 *,
@@ -69,12 +85,13 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
+  background-color: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
 }
 
 button,
@@ -86,13 +103,15 @@ select {
   color: inherit;
 }
 
+/* Instant 2px focus ring in action colour, no transition (Taste Skill motion.md) */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--p-action);
   outline-offset: 2px;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,4 +122,3 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-

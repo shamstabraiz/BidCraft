@@ -571,7 +571,7 @@ export function Workbench({
                     <strong>AI-Slop Scanner: {slopResult.scoreLabel}</strong>
                   </div>
                   {slopResult.warnings.length === 0 ? (
-                    <div style={{ fontSize: 'var(--text-xs)', marginTop: 4 }}>
+                    <div style={{ fontSize: 'var(--t-label)', marginTop: 4 }}>
                       No robotic openers, buzzwords, or &quot;I&quot;-first hooks detected. Ready to send.
                     </div>
                   ) : (

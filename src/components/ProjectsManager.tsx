@@ -104,7 +104,7 @@ export function ProjectsManager({
     <div className="narrow-container stack-v">
       <div className="row-between">
         <div>
-          <h1 className="panel-title" style={{ fontSize: 'var(--text-xl)' }}>
+          <h1 className="page-h1">
             Portfolio projects
           </h1>
           <p className="field-hint" style={{ margin: '4px 0 0' }}>

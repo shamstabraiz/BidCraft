@@ -116,7 +116,7 @@ export function SettingsHistory({
   return (
     <div className="narrow-container stack-v">
       <div>
-        <h1 className="panel-title" style={{ fontSize: 'var(--text-xl)' }}>
+        <h1 className="page-h1">
           History, backup &amp; optional LLM API
         </h1>
         <p className="field-hint" style={{ margin: '4px 0 0' }}>

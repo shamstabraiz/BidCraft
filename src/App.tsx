@@ -217,19 +217,23 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
+          <a className="skip-link" href="#top">
+            Skip to content
+          </a>
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">
               BC
             </span>
             <div>
               <div className="brand-title">BidCraft</div>
-              <div className="brand-sub">Upwork Master Prompt Workbench</div>
+              <div className="brand-sub">Upwork master prompt workbench</div>
             </div>
           </div>
 
           <nav className="nav-tabs" aria-label="Primary navigation">
             <button
               type="button"
+              aria-current={activeTab === 'workbench' ? 'page' : undefined}
               className={`nav-tab ${activeTab === 'workbench' ? 'active' : ''}`}
               onClick={() => setActiveTab('workbench')}
             >
@@ -238,6 +242,7 @@ export default function App() {
             </button>
             <button
               type="button"
+              aria-current={activeTab === 'projects' ? 'page' : undefined}
               className={`nav-tab ${activeTab === 'projects' ? 'active' : ''}`}
               onClick={() => setActiveTab('projects')}
             >
@@ -247,14 +252,16 @@ export default function App() {
             </button>
             <button
               type="button"
+              aria-current={activeTab === 'profile' ? 'page' : undefined}
               className={`nav-tab ${activeTab === 'profile' ? 'active' : ''}`}
               onClick={() => setActiveTab('profile')}
             >
               <UserCheck size={15} />
-              Profile &amp; Voice
+              Profile
             </button>
             <button
               type="button"
+              aria-current={activeTab === 'settings' ? 'page' : undefined}
               className={`nav-tab ${activeTab === 'settings' ? 'active' : ''}`}
               onClick={() => setActiveTab('settings')}
             >
@@ -268,7 +275,18 @@ export default function App() {
         </div>
       </header>
 
-      <main className="main-container">
+      <main id="top" className="main-container">
+        {activeTab === 'workbench' && (
+          <div className="page-intro">
+            <h1 className="page-h1">
+              Upwork master prompts.{' '}
+              <span className="muted">Matched to your shipped work.</span>
+            </h1>
+            <div className="page-intro-meta">
+              {profile.name || 'Engineer'} · {projects.length} projects indexed
+            </div>
+          </div>
+        )}
         {profile.isSampleData && activeTab === 'workbench' && (
           <div className="sample-banner" role="status">
             <span>

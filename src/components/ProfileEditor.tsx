@@ -96,7 +96,7 @@ export function ProfileEditor({
     <form className="narrow-container stack-v" onSubmit={handleSubmit}>
       <div className="row-between">
         <div>
-          <h1 className="panel-title" style={{ fontSize: 'var(--text-xl)' }}>
+          <h1 className="page-h1">
             Profile &amp; voice rules
           </h1>
           <p className="field-hint" style={{ margin: '4px 0 0' }}>
